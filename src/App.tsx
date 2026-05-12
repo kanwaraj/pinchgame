@@ -143,14 +143,25 @@ function App() {
   )
 
   useEffect(() => {
-    if (attemptResult || !fitPreview.didFit) {
+    if (!fitPreview.didFit) {
       return
     }
-  const elapsed = now() - timerRef.current
-    const result: AttemptResult = {
+    // The very moment scale crosses into the tolerance band, difference is
+    // ~tolerance and closeness ~0 → only 1 star. So as long as the player
+    // stays inside the band, keep refining the recorded result with the
+    // tighter (lower difference / higher closeness) measurement. The match
+    // time is locked to the first crossing so the player isn't penalised
+    // for spending time fine-tuning.
+    const elapsed = attemptResult?.timeMs ?? now() - timerRef.current
+    const candidate: AttemptResult = {
       ...fitPreview,
       timeMs: elapsed,
     }
+    if (attemptResult && candidate.difference >= attemptResult.difference - 0.0005) {
+      // Not meaningfully better — skip the state churn.
+      return
+    }
+    const result = candidate
     setAttemptResult(result)
     setBestResult((previous) => {
       if (!previous) {
@@ -260,11 +271,6 @@ function App() {
     const handler = (event: WheelEvent) => {
       if (!event.ctrlKey) return
       event.preventDefault()
-      if (attemptResultRef.current) {
-        setAttemptResult(null)
-        attemptResultRef.current = null
-        timerRef.current = now()
-      }
       const delta = Math.exp(-event.deltaY * 0.0015)
       const next = Number(
         clamp(scaleRef.current * delta, MIN_SCALE, MAX_SCALE).toFixed(3),
@@ -275,6 +281,16 @@ function App() {
     node.addEventListener('wheel', handler, { passive: false })
     return () => node.removeEventListener('wheel', handler)
   }, [])
+
+  // Clear the locked attempt result if the player drifts back outside the
+  // tolerance band, and restart the attempt timer for the new approach.
+  useEffect(() => {
+    if (!fitPreview.didFit && attemptResultRef.current) {
+      setAttemptResult(null)
+      attemptResultRef.current = null
+      timerRef.current = now()
+    }
+  }, [fitPreview.didFit])
 
   const handleRetry = () => {
     const resetScale = level.startScale ?? 1
