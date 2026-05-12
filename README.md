@@ -55,19 +55,23 @@ The production bundle lands in `dist/` and can be served with `npm run preview`.
 
 The project is preconfigured for **GitHub Pages** auto-deploy via GitHub Actions. Three quick paths to a public link:
 
-### Option A — GitHub Pages (recommended, free, permanent)
+### Option A — GitHub Pages, one command (recommended)
 
-1. Create a new public GitHub repo (any name, e.g. `pinchgame`).
-2. Push this project to it:
-   ```powershell
-   git remote add origin https://github.com/<your-user>/<repo>.git
-   git push -u origin main
-   ```
-3. In the repo on github.com, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-4. The workflow in `.github/workflows/deploy.yml` builds and publishes on every push to `main`.
-5. Your shareable URL: `https://<your-user>.github.io/<repo>/`
+A helper script does **everything**: signs you into GitHub once via browser, creates the repo, pushes the code, and enables Pages. Every future `git push` then redeploys automatically.
 
-The Vite `base` path is picked up automatically from the repo name via `BASE_PATH` in the workflow.
+```powershell
+.\scripts\deploy-to-github.ps1
+# optional: -RepoName mygame  -Private
+```
+
+Prerequisites (one-time): Git and GitHub CLI.
+
+```powershell
+winget install -e --id Git.Git
+winget install -e --id GitHub.cli
+```
+
+After the script finishes you get a permanent URL: `https://<your-user>.github.io/<repo>/`
 
 ### Option B — Netlify Drop (no account, drag-and-drop)
 
