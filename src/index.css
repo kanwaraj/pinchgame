@@ -1,0 +1,70 @@
+:root {
+  font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #0f172a;
+  background: #ebf1ff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Design tokens */
+  --c-bg-1: #eef2ff;
+  --c-bg-2: #fce7f3;
+  --c-bg-3: #cffafe;
+  --c-ink: #0f172a;
+  --c-muted: #475569;
+  --c-faint: #94a3b8;
+  --c-brand: #7c3aed;
+  --c-brand-2: #a855f7;
+  --c-accent: #38bdf8;
+  --c-success: #22c55e;
+  --c-card: rgba(255, 255, 255, 0.78);
+  --c-card-border: rgba(255, 255, 255, 0.7);
+  --shadow-card: 0 14px 40px -12px rgba(76, 29, 149, 0.25),
+    0 4px 12px -4px rgba(15, 23, 42, 0.08);
+  --shadow-lift: 0 24px 60px -18px rgba(76, 29, 149, 0.45);
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 700px at 10% -10%, rgba(168, 85, 247, 0.28), transparent 60%),
+    radial-gradient(900px 600px at 110% 10%, rgba(56, 189, 248, 0.32), transparent 60%),
+    radial-gradient(800px 700px at 50% 110%, rgba(244, 114, 182, 0.22), transparent 60%),
+    linear-gradient(180deg, #eef2ff 0%, #e0f2fe 50%, #fce7f3 100%);
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body::before {
+    content: '';
+    position: fixed;
+    inset: -20%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(168, 85, 247, 0.18), transparent 35%),
+      radial-gradient(circle at 80% 70%, rgba(56, 189, 248, 0.18), transparent 35%);
+    filter: blur(40px);
+    animation: aurora 22s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes aurora {
+  from { transform: translate3d(-2%, -2%, 0) rotate(-2deg); }
+  to   { transform: translate3d(3%, 3%, 0) rotate(3deg); }
+}
