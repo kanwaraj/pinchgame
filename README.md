@@ -51,6 +51,38 @@ npm run build
 
 The production bundle lands in `dist/` and can be served with `npm run preview`.
 
+## Sharing your game (hosting)
+
+The project is preconfigured for **GitHub Pages** auto-deploy via GitHub Actions. Three quick paths to a public link:
+
+### Option A — GitHub Pages (recommended, free, permanent)
+
+1. Create a new public GitHub repo (any name, e.g. `pinchgame`).
+2. Push this project to it:
+   ```powershell
+   git remote add origin https://github.com/<your-user>/<repo>.git
+   git push -u origin main
+   ```
+3. In the repo on github.com, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+4. The workflow in `.github/workflows/deploy.yml` builds and publishes on every push to `main`.
+5. Your shareable URL: `https://<your-user>.github.io/<repo>/`
+
+The Vite `base` path is picked up automatically from the repo name via `BASE_PATH` in the workflow.
+
+### Option B — Netlify Drop (no account, drag-and-drop)
+
+1. Run `npm run build` locally.
+2. Open https://app.netlify.com/drop and drag the `dist/` folder onto the page.
+3. You get an instant public URL.
+
+### Option C — Vercel CLI (one command)
+
+```powershell
+npx vercel --prod
+```
+
+Sign in once when prompted; subsequent deploys are a single command.
+
 ## Gameplay tips
 
 - Two-finger pinch to resize the colorful shape.
